@@ -1,0 +1,1246 @@
+/* =========================================
+   1. GLOBAL STYLES & FONTS
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  
+  /* --- Global Background (Campus Image) --- */
+  background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1986&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  
+  /* Dark Overlay */
+  background-color: rgba(0, 0, 0, 0.7);
+  background-blend-mode: overlay;
+  
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* =========================================
+   2. NAVBAR STYLING (BLACK THEME)
+   ========================================= */
+.navbar {
+  background-color: #000000 !important; 
+  border-bottom: 1px solid #333;
+  padding: 15px 8% !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.nav-logo h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo { text-decoration: none; }
+
+.nav-right { display: flex; align-items: center; gap: 30px; }
+
+/* Links (White Text) */
+.nav-link {
+  color: #cccccc !important;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Navbar Register Button */
+.nav-register-btn {
+  background-color: #007bff !important;
+  color: white !important;
+  border: none !important;
+  padding: 10px 25px !important;
+  border-radius: 25px !important;
+  font-size: 14px;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-register-btn:hover {
+  background-color: #0056b3 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+/* =========================================
+   3. HOME PAGE (HERO SECTION)
+   ========================================= */
+.hero-section {
+  text-align: center;
+  margin-top: 350px;
+}
+
+.typing-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.typing-effect {
+  color: white;
+  font-size: 3.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 4px solid #007bff;
+  
+  /* "Welcome to SmartCampus." = 23 chars */
+  width: 23ch; 
+  animation: 
+    typing 3.5s steps(23, end), 
+    blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 23ch }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #007bff }
+}
+
+.hero-subtext {
+  font-size: 1.3rem;
+  color: #e0e0e0;
+  margin-bottom: 50px;
+  line-height: 1.6;
+}
+
+.hero-start-btn {
+  padding: 15px 45px;
+  cursor: pointer;
+  background-color: white;
+  color: #007bff;
+  border: none;
+  font-size: 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero-start-btn:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================================
+   4. AUTH PAGES (LOGIN & REGISTER - PURPLE SPLIT)
+   ========================================= */
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  padding: 40px 20px;
+}
+
+.register-card {
+  display: flex;
+  width: 900px;
+  max-width: 100%;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  min-height: 550px;
+}
+
+/* Left Side - Image with Purple Overlay */
+.register-image-side {
+  flex: 1;
+  background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1770&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  min-height: 400px;
+}
+
+.register-image-side::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Purple/Pink Gradient Overlay */
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.7), rgba(236, 72, 153, 0.7));
+  mix-blend-mode: multiply; 
+}
+
+/* Right Side - Form */
+.register-form-side {
+  flex: 1;
+  padding: 40px 50px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reg-title {
+  color: #333;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+/* Minimalist Inputs (Bottom Border Only) */
+.input-group {
+  margin-bottom: 25px;
+}
+
+.input-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+  margin-bottom: 5px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.register-form-side input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #eee;
+  padding: 10px 0;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  background: transparent;
+  transition: border-color 0.3s;
+}
+
+.register-form-side input:focus {
+  border-bottom-color: #d946ef; /* Pink/Purple Focus Color */
+}
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.checkbox-group label {
+  font-size: 13px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* Gradient Button */
+.reg-btn {
+  background: linear-gradient(90deg, #d946ef, #8b5cf6); /* Purple Gradient */
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(217, 70, 239, 0.4);
+  transition: transform 0.2s;
+}
+
+.reg-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.6);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.signin-link {
+  color: #888;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.signin-link:hover {
+  color: #d946ef;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .register-card {
+    flex-direction: column;
+    width: 100%;
+  }
+  .register-image-side {
+    height: 200px;
+    flex: none;
+  }
+}
+
+/* =========================================
+   5. DASHBOARD STYLES (MODERN CARD GRID)
+   ========================================= */
+.dashboard-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 85vh;
+  padding: 40px 20px;
+}
+
+.dashboard-card {
+  background: white;
+  width: 1000px;
+  max-width: 100%;
+  border-radius: 25px;
+  padding: 50px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  text-align: center;
+  /* Top Gradient Border */
+  border-top: 8px solid #d946ef; 
+}
+
+/* Header */
+.dash-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #d946ef, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dash-header p {
+  color: #888;
+  font-size: 16px;
+  margin-bottom: 50px;
+}
+
+/* Grid Layout */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+/* Individual Cards */
+.dash-item {
+  background: #f9f9f9;
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-item:hover {
+  background: white;
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  border-color: #d946ef;
+}
+
+.dash-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+  background: #fff;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.dash-item h3 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 10px 0 5px;
+}
+
+.dash-item p {
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Admin Card Special Style */
+.admin-item {
+  background: rgba(217, 70, 239, 0.05);
+}
+
+/* Logout Button */
+.logout-btn {
+  background: transparent;
+  border: 2px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 10px 40px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 15px;
+}
+
+.logout-btn:hover {
+  background: #ff4d4d;
+  color: white;
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+}
+
+/* =========================================
+   6. RESOURCE PAGE STYLES (FILTER MENU & DELETE)
+   ========================================= */
+
+.resource-page-container {
+  width: 1000px;
+  max-width: 100%;
+}
+
+/* --- Filter Menu Card (The "Dropdown" Look) --- */
+.filter-menu-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+  border-top: 6px solid #d946ef; /* Purple Top Border */
+}
+
+.filter-header-row h2 {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  text-align: left;
+}
+
+.filter-columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: left;
+}
+
+.filter-col {
+  flex: 1;
+}
+
+/* Column Headers */
+.filter-col h4 {
+  font-size: 13px;
+  color: #888;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* List Items */
+.filter-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-col ul li {
+  font-size: 15px;
+  color: #555;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  border-bottom: 1px solid #f9f9f9; /* Subtle separator */
+}
+
+/* Hover Effect */
+.filter-col ul li:hover {
+  color: #d946ef;
+  transform: translateX(5px);
+}
+
+/* Active Selected Item */
+.active-filter {
+  color: #d946ef !important;
+  font-weight: 600;
+}
+
+.active-filter::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background-color: #d946ef;
+  border-radius: 2px;
+}
+
+/* Info Column (Right Side) */
+.info-col {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.selection-preview .big-text {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.selection-preview .small-text {
+  font-size: 16px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Resource Results List --- */
+.resource-results {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-bottom: 40px;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f9fa;
+  padding: 20px 25px;
+  border-radius: 15px;
+  border-left: 5px solid #d946ef;
+  transition: all 0.3s ease;
+}
+
+.resource-item:hover {
+  background: white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transform: translateX(5px);
+}
+
+.res-icon {
+  font-size: 28px;
+  background: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.res-info {
+  flex: 1;
+  text-align: left;
+  padding-left: 20px;
+}
+
+.res-info h3 {
+  margin: 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.res-info p {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.res-info span {
+  color: #d946ef;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-btn {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.download-btn:hover {
+  background: #d946ef;
+}
+
+.delete-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
+  transform: scale(1.1);
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 15px;
+  color: #666;
+  font-size: 16px;
+}
+
+/* =========================================
+   7. UPLOAD PAGE STYLES
+   ========================================= */
+
+.upload-card {
+  background: white;
+  width: 600px; 
+  max-width: 100%;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  border-top: 6px solid #d946ef;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s;
+  background: #f9f9f9;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #d946ef;
+  background: white;
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #d946ef, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(217, 70, 239, 0.4);
+}
+
+/* =========================================
+   8. BOOKING PAGE STYLES (NEW)
+   ========================================= */
+
+.booking-container {
+  background: white;
+  width: 900px;
+  max-width: 100%;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  border-top: 6px solid #d946ef;
+  min-height: 500px;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+.booking-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+/* Tabs */
+.booking-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  border: none;
+  background: #f0f0f0;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab-btn.active {
+  background: #d946ef;
+  color: white;
+  box-shadow: 0 4px 10px rgba(217, 70, 239, 0.4);
+}
+
+/* Halls Grid */
+.halls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.hall-card {
+  background: #f9f9f9;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+
+.hall-card:hover {
+  background: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border-color: #d946ef;
+  transform: translateY(-5px);
+}
+
+.hall-icon { font-size: 40px; margin-bottom: 10px; }
+.hall-card h3 { margin: 5px 0; font-size: 16px; color: #333; }
+.hall-card p { font-size: 13px; color: #777; margin-bottom: 15px; }
+
+/* Badges */
+.badges { display: flex; gap: 5px; justify-content: center; margin-bottom: 15px; }
+.badge { font-size: 10px; padding: 4px 8px; border-radius: 10px; font-weight: bold; }
+.ac { background: #e0f7fa; color: #006064; }
+.non-ac { background: #ffebee; color: #c62828; }
+.available { background: #e8f5e9; color: #2e7d32; }
+
+.book-btn {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.2s;
+}
+.book-btn:hover { background: #d946ef; }
+
+/* My Bookings List */
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border-left: 4px solid #d946ef;
+}
+.b-left h3 { margin: 0 0 5px; font-size: 16px; color: #333; }
+.b-left p { margin: 0; font-size: 13px; color: #555; }
+.b-left small { color: #888; font-size: 12px; }
+
+/* Popup Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: popup 0.3s ease;
+}
+
+@keyframes popup {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h3 { margin-top: 0; color: #333; margin-bottom: 20px; }
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-btn { flex: 1; background: #eee; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+.confirm-btn { flex: 1; background: #d946ef; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+
+/* --- Admin & Layout Updates for Booking Page --- */
+
+.booking-tabs-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Add Hall Button (Admin) */
+.add-hall-btn {
+  background: #28a745; /* Green Color for Add */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.add-hall-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+/* Card Delete Button (X Mark) */
+.hall-card {
+  position: relative; 
+}
+
+.card-delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ffcccc;
+  color: #cc0000;
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.card-delete-btn:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* --- Admin & Layout Updates for Booking Page --- */
+
+.booking-tabs-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Add Hall Button (Admin) */
+.add-hall-btn {
+  background: #28a745; /* Green Color for Add */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.add-hall-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+/* Card Delete Button (X Mark) */
+.hall-card {
+  position: relative; 
+}
+
+.card-delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ffcccc;
+  color: #cc0000;
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.card-delete-btn:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* --- Home Page Updates --- */
+
+/* Hero Buttons */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.hero-register-btn {
+  padding: 15px 45px;
+  cursor: pointer;
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+  font-size: 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero-register-btn:hover {
+  background-color: white;
+  color: black;
+}
+
+/* --- Features Section --- */
+.features-container {
+  padding: 80px 0;
+  background: white; /* Clean White Background */
+  margin-top: 100px;
+  border-radius: 30px 30px 0 0; 
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.features-header h2 {
+  font-size: 32px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.features-header p {
+  color: #666;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.feature-card {
+  background: #f9f9f9;
+  padding: 40px 30px;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+  border: 1px solid #eee;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  background: white;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  border-bottom: 5px solid #d946ef;
+}
+
+.f-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* --- Footer (Dark Vibe) --- */
+.dark-footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 60px 0 20px;
+  border-top: 1px solid #333;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-col h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #d946ef, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-col h4 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #fff;
+  border-left: 3px solid #d946ef;
+  padding-left: 10px;
+}
+
+.footer-col p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #aaa;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #d946ef;
+  padding-left: 5px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  color: #666;
+  font-size: 13px;
+}
+
+/* --- Features Section (Transparent / Glass Look) --- */
+.features-container {
+  padding: 80px 0;
+  background: transparent; 
+  margin-top: 50px;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.features-header h2 {
+  font-size: 36px;
+  color: #ffffff; 
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.features-header p {
+  color: #e0e0e0;
+  font-size: 16px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+/* Feature Cards (Glass Effect) */
+.feature-card {
+  background: rgba(255, 255, 255, 0.1); 
+  backdrop-filter: blur(10px); 
+  padding: 40px 30px;
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.2); 
+  border-color: #d946ef; 
+  box-shadow: 0 15px 40px rgba(217, 70, 239, 0.4); 
+}
+
+.f-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  color: #ffffff; 
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.feature-card p {
+  color: #cccccc; 
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   12. BACK TO DASHBOARD BUTTON
+   ========================================= */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.back-btn:hover {
+  background-color: #ffffff;
+  color: #d946ef; 
+  transform: translateX(-5px); 
+  border-color: #d946ef;
+  box-shadow: 0 6px 15px rgba(217, 70, 239, 0.2);
+}
