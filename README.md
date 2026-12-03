@@ -1,5 +1,9 @@
 # SmartCampus 🎓
 
+## 🌐 Live Website
+
+[Visit Live Website](https://smart-campus-psi-two.vercel.app/)
+
 ### 📄 Overview
 
 This campus management platform streamlines the process of accessing academic resources and managing university facilities. The application features a dual-interface system with separate functionalities for students and administrators, ensuring smooth workflow management from user registration to resource downloading and hall booking.
